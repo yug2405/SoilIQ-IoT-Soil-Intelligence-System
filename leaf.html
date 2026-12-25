@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SoilIQ - Leaf Disease Expert</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Material Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: "Inter", sans-serif;
+
+            color: #071e27;
+
+            background-color: #f3faff;
+
+            background-image:
+                radial-gradient(
+                    at 0% 0%,
+                    hsla(118, 59%, 85%, 0.5)
+                    0px,
+                    transparent 50%
+                ),
+                radial-gradient(
+                    at 100% 100%,
+                    hsla(208, 100%, 85%, 0.5)
+                    0px,
+                    transparent 50%
+                );
+
+            background-attachment: fixed;
+
+            min-height: 100vh;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           GLASS EFFECT
+        ====================================== */
+
+        .glass-card {
+
+            background: rgba(255,255,255,0.55);
+
+            backdrop-filter: blur(28px);
+
+            -webkit-backdrop-filter: blur(28px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow:
+                0 10px 40px rgba(13,99,27,0.05);
+        }
+
+        .glass-panel {
+
+            background: rgba(255,255,255,0.68);
+
+            backdrop-filter: blur(35px);
+
+            -webkit-backdrop-filter: blur(35px);
+
+            border: 1px solid rgba(255,255,255,0.65);
+
+            box-shadow:
+                0 12px 45px rgba(13,99,27,0.07);
+        }
+
+        /* =====================================
+           SIDEBAR (Precision Agriculture / Academic Research Style)
+        ====================================== */
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            background: #ffffff;
+            border-right: 1px solid #e5e3dc;
+        }
+
+        .logo-area {
+            padding: 22px 18px;
+            border-bottom: 1px solid #e5e3dc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            background: #1b4332;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .logo-title {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1b4332;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+        }
+
+        .logo-subtext {
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #5d6660;
+            line-height: 1.2;
+        }
+
+        .nav-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #8a948e;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 20px 24px 8px;
+            margin-bottom: 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            margin: 0 14px 4px;
+            color: #5d6660;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: #f4f3ef;
+            color: #1d211e;
+        }
+
+        .nav-link.active {
+            background: #eef4f0;
+            color: #1b4332;
+            font-weight: 600;
+            border-left: 3px solid #1b4332;
+        }
+
+        .nav-link .material-symbols-outlined {
+            font-size: 19px;
+            font-variation-settings: 'wght' 350;
+            color: inherit;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px;
+            border-top: 1px solid #e5e3dc;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: #edf4ee;
+            color: #245233;
+            border: 1px solid #c8dfcb;
+            border-radius: 5px;
+            padding: 9px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+            flex-shrink: 0;
+        }
+
+        /* =====================================
+           MAIN (Adapted for 240px sidebar)
+        ====================================== */
+
+        .main {
+            margin-left: 240px;
+            min-height: 100vh;
+        }
+
+        /* =====================================
+           TOP BAR
+        ====================================== */
+
+        .topbar {
+
+            height: 68px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 50;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 40px;
+
+            background: rgba(243,250,255,0.68);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .search-box {
+
+            width: 250px;
+
+            position: relative;
+        }
+
+        .search-box span {
+
+            position: absolute;
+
+            left: 12px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #64756b;
+        }
+
+        .search-box input {
+
+            width: 100%;
+
+            border: 1px solid rgba(112,122,108,0.2);
+
+            background: rgba(255,255,255,0.55);
+
+            border-radius: 9px;
+
+            padding: 10px 12px 10px 40px;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+        .top-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .top-action {
+
+            width: 35px;
+
+            height: 35px;
+
+            border: none;
+
+            background: transparent;
+
+            border-radius: 50%;
+
+            color: #53625a;
+
+            cursor: pointer;
+        }
+
+        .top-action:hover {
+
+            background: rgba(255,255,255,0.5);
+
+            color: #0d631b;
+        }
+
+        /* =====================================
+           CONTENT
+        ====================================== */
+
+        .content {
+
+            padding: 38px 48px 60px;
+
+            max-width: 1600px;
+
+            margin: auto;
+        }
+
+        /* =====================================
+           HERO
+        ====================================== */
+
+        .hero {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 32px;
+
+            margin-bottom: 25px;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .hero-glow {
+
+            position: absolute;
+
+            right: -70px;
+
+            top: -80px;
+
+            width: 260px;
+
+            height: 260px;
+
+            border-radius: 50%;
+
+            background: rgba(13,99,27,0.10);
+
+            filter: blur(45px);
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .hero h2 {
+
+            margin: 0 0 8px;
+
+            font-size: 34px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.8px;
+        }
+
+        .hero p {
+
+            margin: 0;
+
+            color: #53625a;
+
+            font-size: 16px;
+        }
+
+        .history-btn {
+
+            position: relative;
+
+            z-index: 2;
+
+            border: none;
+
+            background: #0d631b;
+
+            color: white;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            transition: 0.2s;
+        }
+
+        .history-btn:hover {
+
+            background: #1b6d24;
+
+            transform: translateY(-1px);
+        }
+
+        /* =====================================
+           WORKSPACE
+        ====================================== */
+
+        .workspace {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(350px, 5fr)
+                minmax(450px, 7fr);
+
+            gap: 24px;
+        }
+
+        /* =====================================
+           DIAGNOSTIC CARD
+        ====================================== */
+
+        .diagnostic-card {
+
+            border-radius: 16px;
+
+            padding: 24px;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #0d631b;
+
+            margin-bottom: 20px;
+        }
+
+        .section-heading h3 {
+
+            margin: 0;
+
+            font-size: 18px;
+
+            font-weight: 700;
+        }
+
+        /* =====================================
+           UPLOAD AREA
+        ====================================== */
+
+        .upload-area {
+
+            border: 2px dashed rgba(112,122,108,0.35);
+
+            border-radius: 12px;
+
+            min-height: 170px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            background: rgba(255,255,255,0.20);
+
+            transition: 0.2s;
+
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+
+            background: rgba(255,255,255,0.45);
+
+            border-color: #0d631b;
+        }
+
+        .upload-icon {
+
+            font-size: 40px;
+
+            color: #005db7;
+
+            margin-bottom: 10px;
+        }
+
+        .upload-area strong {
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+        .upload-area span {
+
+            color: #64756b;
+
+            font-size: 12px;
+        }
+
+        .file-info {
+
+            margin-top: 10px;
+
+            font-size: 10px;
+
+            color: #94a3a0;
+        }
+
+        /* =====================================
+           PREVIEW
+        ====================================== */
+
+        .preview-wrapper {
+
+    display: none;
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,0.8);
+
+    background: #071e27;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.12);
+
+    margin-bottom: 20px;
+}
+
+
+#leafPreview {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+.scan-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0,93,183,0.08) 45%,
+            transparent 50%
+        );
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+
+.preview-wrapper:hover .scan-overlay {
+
+    opacity: 1;
+}
+
+        /* =====================================
+           CAMERA / GALLERY BUTTONS
+        ====================================== */
+
+        .source-buttons {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .source-btn {
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            transition: 0.2s;
+        }
+
+        .camera-btn {
+
+            background: #005db7;
+
+            color: white;
+        }
+
+        .camera-btn:hover {
+
+            background: #00468c;
+        }
+
+        .upload-btn {
+
+            background: rgba(255,255,255,0.7);
+
+            border: 1px solid #bfcaba;
+
+            color: #0d631b;
+        }
+
+        .upload-btn:hover {
+
+            background: white;
+        }
+
+        /* =====================================
+           PREDICT BUTTON
+        ====================================== */
+
+        .predict-btn {
+
+            width: 100%;
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #0d631b,
+                    #1b6d24
+                );
+
+            color: white;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            box-shadow:
+                0 7px 18px rgba(13,99,27,0.18);
+
+            transition: 0.2s;
+        }
+
+        .predict-btn:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 10px 22px rgba(13,99,27,0.23);
+        }
+
+        /* =====================================
+           RESULTS
+        ====================================== */
+
+        .results-column {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+        .result-header {
+
+            border-radius: 16px;
+
+            padding: 20px 22px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .result-label {
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            color: #64756b;
+
+            font-weight: 700;
+        }
+
+        .result-header h3 {
+
+            margin: 5px 0 0;
+
+            font-size: 22px;
+
+            font-weight: 700;
+        }
+
+        .confidence {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            text-align: right;
+        }
+
+        .confidence-label {
+
+            font-size: 10px;
+
+            color: #64756b;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+        }
+
+        #leafConfidence {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            color: #0d631b;
+
+            margin-top: 4px;
+        }
+
+        .confidence-gauge {
+
+            width: 48px;
+
+            height: 48px;
+
+            border-radius: 50%;
+
+            border: 4px solid rgba(13,99,27,0.15);
+
+            border-top-color: #0d631b;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #0d631b;
+        }
+
+        /* =====================================
+           DETAIL GRID
+        ====================================== */
+
+        .detail-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .detail-card {
+
+            border-radius: 14px;
+
+            padding: 18px;
+        }
+
+        .detail-label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #64756b;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            font-weight: 700;
+
+            margin-bottom: 9px;
+        }
+
+        .detail-value {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #071e27;
+
+            line-height: 1.45;
+        }
+
+        /* =====================================
+           TREATMENT
+        ====================================== */
+
+        .treatment-card {
+
+            border-radius: 16px;
+
+            padding: 22px;
+        }
+
+        .treatment-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+        .treatment-title span {
+
+            color: #0d631b;
+        }
+
+        .treatment-content {
+
+            color: #53625a;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        .prevention-title {
+
+            margin-top: 20px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid rgba(112,122,108,0.15);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #0d631b;
+        }
+
+        /* =====================================
+           AI COPILOT
+        ====================================== */
+
+        .copilot-card {
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.72),
+                    rgba(100,161,255,0.12)
+                );
+
+            border: 1px solid rgba(0,93,183,0.15);
+
+            box-shadow:
+                0 12px 40px rgba(0,93,183,0.06);
+        }
+
+        .copilot-header {
+
+            padding: 15px 18px;
+
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .copilot-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+        }
+
+        .copilot-title span {
+
+            color: #005db7;
+        }
+
+        .listen-btn {
+
+            border: 1px solid rgba(0,93,183,0.25);
+
+            background: rgba(0,93,183,0.08);
+
+            color: #005db7;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .copilot-report {
+
+            padding: 18px;
+
+            min-height: 100px;
+
+            max-height: 260px;
+
+            overflow-y: auto;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            color: #53625a;
+        }
+
+        /* =====================================
+           CAMERA MODAL
+        ====================================== */
+
+        .camera-modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1000;
+
+            background: rgba(7,30,39,0.72);
+
+            backdrop-filter: blur(8px);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .camera-container {
+
+            width: min(600px, 100%);
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        #cameraVideo {
+
+            width: 100%;
+
+            max-height: 500px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+
+            background: #071e27;
+        }
+
+        .camera-actions {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        /* =====================================
+           MOBILE
+        ====================================== */
+
+        @media (max-width: 1000px) {
+
+            .sidebar {
+
+                display: none;
+            }
+
+            .main {
+
+                margin-left: 0;
+            }
+
+            .topbar {
+
+                padding: 0 20px;
+            }
+
+            .content {
+
+                padding: 25px 20px;
+            }
+
+            .workspace {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .search-box {
+
+                display: none;
+            }
+
+            .hero {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding: 25px;
+            }
+
+            .hero h2 {
+
+                font-size: 28px;
+            }
+
+            .detail-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .result-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .confidence {
+
+                text-align: left;
+            }
+
+            .source-buttons {
+
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+
+                padding: 18px 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     SIDEBAR
+=========================================== -->
+
+<aside class="sidebar">
+
+    <div>
+
+        <div class="logo-area">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    🌱
+                </div>
+
+                <div class="logo-text">
+                    <span class="logo-title">SoilIQ</span>
+                    <span class="logo-subtext">Precision Agriculture Platform</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-title">
+            Navigation
+        </div>
+
+
+        <a
+            href="/"
+            class="nav-link"
+        >
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="/#analytics"
+            class="nav-link"
+        >
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            Analytics
+
+        </a>
+
+
+        <a
+            href="/#weather"
+            class="nav-link"
+        >
+
+            <span class="material-symbols-outlined">
+                partly_cloudy_day
+            </span>
+
+            Weather
+
+        </a>
+
+
+        <a
+            href="/#reports"
+            class="nav-link"
+        >
+
+            <span class="material-symbols-outlined">
+                description
+            </span>
+
+            Reports
+
+        </a>
+
+
+        <a
+            href="/leaf"
+            class="nav-link active"
+        >
+
+            <span class="material-symbols-outlined">
+                psychiatry
+            </span>
+
+            Leaf Disease Expert
+
+        </a>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            SoilIQ AI Ready
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ==========================================
+     MAIN
+=========================================== -->
+
+<div class="main">
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="search-box">
+
+            <span class="material-symbols-outlined">
+                search
+            </span>
+
+            <input
+                type="text"
+                placeholder="Search..."
+            >
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <button class="top-action">
+
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+
+            </button>
+
+
+            <button class="top-action">
+
+                <span class="material-symbols-outlined">
+                    help
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <main class="content">
+
+
+        <!-- ==================================
+             HERO
+        =================================== -->
+
+        <section class="hero glass-panel">
+
+            <div class="hero-glow"></div>
+
+
+            <div class="hero-content">
+
+                <h2>
+                    Leaf Disease Expert
+                </h2>
+
+                <p>
+                    Advanced AI Diagnostic Suite for Precision Agriculture.
+                </p>
+
+            </div>
+
+
+            <button
+                class="history-btn"
+                onclick="window.location.href='/leaf'"
+            >
+
+                <span class="material-symbols-outlined">
+                    history
+                </span>
+
+                View History
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             WORKSPACE
+        =================================== -->
+
+        <div class="workspace">
+
+
+            <!-- =================================
+                 LEFT COLUMN
+            ================================== -->
+
+            <div>
+
+
+                <div class="diagnostic-card glass-card">
+
+
+                    <div class="section-heading">
+
+                        <span class="material-symbols-outlined">
+                            upload_file
+                        </span>
+
+                        <h3>
+                            Diagnostic Center
+                        </h3>
+
+                    </div>
+
+
+                    <!-- UPLOAD -->
+
+                    <div
+                        class="upload-area"
+                        onclick="openGallery()"
+                    >
+
+                        <span
+                            class="material-symbols-outlined upload-icon"
+                        >
+                            photo_camera
+                        </span>
+
+                        <strong>
+                            Drag & drop leaf image here
+                        </strong>
+
+                        <span>
+                            or click to browse from device
+                        </span>
+
+                        <div class="file-info">
+                            JPG, PNG up to 10MB
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORIGINAL FILE INPUT -->
+
+                    <input
+                        id="leafImage"
+                        type="file"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <!-- SOURCE BUTTONS -->
+
+                    <div class="source-buttons">
+
+
+                        <button
+                            class="source-btn camera-btn"
+                            onclick="openCamera()"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                photo_camera
+                            </span>
+
+                            Open Camera
+
+                        </button>
+
+
+                        <button
+                            class="source-btn upload-btn"
+                            onclick="openGallery()"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                image
+                            </span>
+
+                            Upload Image
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- PREVIEW -->
+
+                    <div
+                        class="preview-wrapper"
+                        id="previewWrapper"
+                    >
+
+                        <img
+                            id="leafPreview"
+                            alt="Leaf preview"
+                        >
+
+                        <div class="scan-overlay"></div>
+
+                    </div>
+
+
+                    <!-- PREDICT -->
+
+                    <button
+                        class="predict-btn"
+                        onclick="predictLeafDisease()"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            psychology
+                        </span>
+
+                        Run AI Diagnostics
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 RIGHT COLUMN
+            ================================== -->
+
+            <div class="results-column">
+
+
+                <!-- RESULTS HEADER -->
+
+                <div class="result-header glass-card">
+
+                    <div>
+
+                        <div class="result-label">
+                            Analysis Result
+                        </div>
+
+                        <h3 id="leafDiseaseHeader">
+                            Awaiting Analysis
+                        </h3>
+
+                    </div>
+
+
+                    <div class="confidence">
+
+                        <div>
+
+                            <div class="confidence-label">
+                                Confidence Score
+                            </div>
+
+                            <div id="leafConfidence">
+                                --
+                            </div>
+
+                        </div>
+
+
+                        <div class="confidence-gauge">
+
+                            <span class="material-symbols-outlined">
+                                check
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAIL GRID -->
+
+                <div class="detail-grid">
+
+
+                    <!-- CROP -->
+
+                    <div class="detail-card glass-card">
+
+                        <div class="detail-label">
+
+                            <span class="material-symbols-outlined">
+                                grass
+                            </span>
+
+                            Crop Detected
+
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="leafCrop"
+                        >
+                            --
+                        </div>
+
+                    </div>
+
+
+                    <!-- DISEASE -->
+
+                    <div class="detail-card glass-card">
+
+                        <div class="detail-label">
+
+                            <span class="material-symbols-outlined">
+                                coronavirus
+                            </span>
+
+                            Disease
+
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="leafDiseaseName"
+                        >
+                            --
+                        </div>
+
+                    </div>
+
+
+                    <!-- SEVERITY -->
+
+                    <div class="detail-card glass-card">
+
+                        <div class="detail-label">
+
+                            <span class="material-symbols-outlined">
+                                warning
+                            </span>
+
+                            Severity Level
+
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="leafSeverity"
+                        >
+                            --
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="detail-card glass-card">
+
+                        <div class="detail-label">
+
+                            <span class="material-symbols-outlined">
+                                verified
+                            </span>
+
+                            Diagnosis Status
+
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="leafDiagnosisStatus"
+                        >
+                            Waiting for analysis
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TREATMENT -->
+
+                <div class="treatment-card glass-card">
+
+                    <div class="treatment-title">
+
+                        <span class="material-symbols-outlined">
+                            medication
+                        </span>
+
+                        Recommended Treatment
+
+                    </div>
+
+
+                    <div
+                        class="treatment-content"
+                        id="leafTreatment"
+                    >
+                        --
+                    </div>
+
+
+                    <div class="prevention-title">
+
+                        <span class="material-symbols-outlined">
+                            shield
+                        </span>
+
+                        Prevention
+
+                    </div>
+
+
+                    <div
+                        class="treatment-content"
+                        id="leafPrevention"
+                        style="margin-top:8px;"
+                    >
+                        --
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     AI COPILOT
+                ================================== -->
+
+                <div class="copilot-card">
+
+
+                    <div class="copilot-header">
+
+
+                        <div class="copilot-title">
+
+                            <span class="material-symbols-outlined">
+                                forum
+                            </span>
+
+                            Leaf AI Expert
+
+                        </div>
+
+
+                        <button
+                            id="speakButton"
+                            class="listen-btn"
+                            onclick="speakReport()"
+                        >
+
+                            🔊 Listen AI Advice
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="copilotReport"
+                        class="copilot-report"
+                    >
+
+                        Waiting for AI analysis...
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================
+     CAMERA MODAL
+=========================================== -->
+
+<div
+    id="cameraModal"
+    class="camera-modal"
+>
+
+
+    <div class="camera-container">
+
+
+        <video
+            id="cameraVideo"
+            autoplay
+            playsinline
+        ></video>
+
+
+        <canvas
+            id="cameraCanvas"
+            style="display:none;"
+        ></canvas>
+
+
+        <div class="camera-actions">
+
+
+            <button
+                class="source-btn camera-btn"
+                onclick="capturePhoto()"
+            >
+
+                <span class="material-symbols-outlined">
+                    photo_camera
+                </span>
+
+                Capture
+
+            </button>
+
+
+            <button
+                class="source-btn upload-btn"
+                onclick="closeCamera()"
+            >
+
+                ❌ Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     ORIGINAL JAVASCRIPT — DO NOT REMOVE
+=========================================== -->
+
+<script src="script.js"></script>
+
+<script src="leaf.js"></script>
+
+<script>
+
+    // ==========================================
+    // LEAF IMAGE PREVIEW
+    // ==========================================
+
+    const leafInput =
+        document.getElementById("leafImage");
+
+    const leafPreview =
+        document.getElementById("leafPreview");
+
+    const previewWrapper =
+        document.getElementById("previewWrapper");
+
+
+    if (leafInput) {
+
+        leafInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            // Make sure it is an image
+            if (!file.type.startsWith("image/")) {
+
+                alert("Please select a valid image file.");
+
+                this.value = "";
+
+                return;
+            }
+
+
+            // Create preview
+            const imageURL =
+                URL.createObjectURL(file);
+
+
+            leafPreview.src = imageURL;
+
+
+            // Show preview
+            previewWrapper.style.display = "block";
+
+
+            // Update upload text
+            const uploadArea =
+                document.querySelector(".upload-area");
+
+            if (uploadArea) {
+
+                uploadArea.innerHTML = `
+
+                    <span
+                        class="material-symbols-outlined upload-icon"
+                    >
+                        check_circle
+                    </span>
+
+                    <strong>
+                        Image Selected
+                    </strong>
+
+                    <span>
+                        ${file.name}
+                    </span>
+
+                    <div class="file-info">
+                        Click here to choose another image
+                    </div>
+
+                `;
+
+            }
+
+        });
+
+    }
+
+</script>
+
+
+<!-- Small UI synchronization -->
+<script>
+
+    /*
+     * This does NOT replace leaf.js.
+     * It only updates the modern result heading
+     * whenever the disease value changes.
+     */
+
+    const diseaseElement =
+        document.getElementById("leafDiseaseName");
+
+    const headerElement =
+        document.getElementById("leafDiseaseHeader");
+
+    if (diseaseElement && headerElement) {
+
+        const observer =
+            new MutationObserver(() => {
+
+                const value =
+                    diseaseElement.textContent.trim();
+
+                if (
+                    value &&
+                    value !== "--"
+                ) {
+
+                    headerElement.textContent =
+                        value;
+
+                }
+
+            });
+
+        observer.observe(
+            diseaseElement,
+            {
+                childList: true,
+                subtree: true,
+                characterData: true
+            }
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

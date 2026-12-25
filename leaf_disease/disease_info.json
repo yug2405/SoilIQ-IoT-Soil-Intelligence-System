@@ -1,0 +1,156 @@
+{
+  "Tomato_Late_blight": {
+    "crop": "Tomato",
+    "disease": "Late Blight",
+    "severity": "High",
+    "treatment": [
+      "Spray Mancozeb or Copper fungicide",
+      "Remove infected leaves",
+      "Avoid overhead irrigation"
+    ],
+    "prevention": [
+      "Ensure proper air circulation",
+      "Avoid water stagnation",
+      "Practice crop rotation"
+    ]
+  },
+
+  "Tomato_Early_blight": {
+    "crop": "Tomato",
+    "disease": "Early Blight",
+    "severity": "Medium",
+    "treatment": [
+      "Apply Chlorothalonil fungicide",
+      "Remove infected foliage",
+      "Maintain field sanitation"
+    ],
+    "prevention": [
+      "Avoid wetting leaves",
+      "Rotate crops",
+      "Use disease-free seeds"
+    ]
+  },
+
+  "Tomato_Septoria_leaf_spot": {
+    "crop": "Tomato",
+    "disease": "Septoria Leaf Spot",
+    "severity": "Medium",
+    "treatment": [
+      "Apply Copper fungicide",
+      "Remove infected leaves"
+    ],
+    "prevention": [
+      "Avoid overcrowding",
+      "Water at soil level",
+      "Rotate crops"
+    ]
+  },
+
+  "Tomato_Leaf_Mold": {
+    "crop": "Tomato",
+    "disease": "Leaf Mold",
+    "severity": "Medium",
+    "treatment": [
+      "Improve ventilation",
+      "Apply suitable fungicide"
+    ],
+    "prevention": [
+      "Reduce humidity",
+      "Avoid overhead irrigation"
+    ]
+  },
+
+  "Tomato__Tomato_mosaic_virus": {
+    "crop": "Tomato",
+    "disease": "Tomato Mosaic Virus",
+    "severity": "High",
+    "treatment": [
+      "Remove infected plants",
+      "Disinfect tools"
+    ],
+    "prevention": [
+      "Use certified seeds",
+      "Avoid handling infected plants"
+    ]
+  },
+
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "crop": "Tomato",
+    "disease": "Yellow Leaf Curl Virus",
+    "severity": "High",
+    "treatment": [
+      "Remove infected plants",
+      "Control whiteflies"
+    ],
+    "prevention": [
+      "Use resistant varieties",
+      "Install insect nets"
+    ]
+  },
+
+  "Pepper__bell___healthy": {
+    "crop": "Pepper",
+    "disease": "Healthy",
+    "severity": "None",
+    "treatment": [
+      "No treatment required"
+    ],
+    "prevention": [
+      "Continue good farming practices"
+    ]
+  },
+
+  "Pepper__bell___Bacterial_spot": {
+    "crop": "Pepper",
+    "disease": "Bacterial Spot",
+    "severity": "Medium",
+    "treatment": [
+      "Apply Copper bactericide",
+      "Remove infected leaves"
+    ],
+    "prevention": [
+      "Use disease-free seeds",
+      "Avoid leaf wetness"
+    ]
+  },
+
+  "Potato___healthy": {
+    "crop": "Potato",
+    "disease": "Healthy",
+    "severity": "None",
+    "treatment": [
+      "No treatment required"
+    ],
+    "prevention": [
+      "Maintain regular crop monitoring"
+    ]
+  },
+
+  "Potato___Early_blight": {
+    "crop": "Potato",
+    "disease": "Early Blight",
+    "severity": "Medium",
+    "treatment": [
+      "Apply fungicide",
+      "Remove infected leaves"
+    ],
+    "prevention": [
+      "Practice crop rotation",
+      "Avoid overhead irrigation"
+    ]
+  },
+
+  "Potato___Late_blight": {
+    "crop": "Potato",
+    "disease": "Late Blight",
+    "severity": "High",
+    "treatment": [
+      "Spray Copper fungicide",
+      "Destroy infected plants"
+    ],
+    "prevention": [
+      "Improve drainage",
+      "Avoid excess moisture"
+    ]
+  }
+}
