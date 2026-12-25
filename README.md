@@ -139,6 +139,11 @@ Additional Python dependencies and hardware configuration may be required for th
 
 SoilIQ is an academic project currently under development. The system integrates IoT monitoring, machine learning and weather-based decision support. Further field testing and deployment are planned.
 
+## Project Documentation
+
+- [Research Paper](docs/SoilIQ_Research_Paper.pdf)
+- [Project Blackbook](docs/SoilIQ_Project_Blackbook.pdf)
+
 ## 🔮 Future Scope
 
 - Integration of additional soil parameters such as pH.
